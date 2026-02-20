@@ -1,0 +1,27 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+    ports:
+      - 8080:80
+    env_file:
+      - .env
+    environment:
+      - NGINX_HOST=localhost
+      # - FRONT_URL=http://frontend:5173
+    networks:
+      - frontend_network
+
+  frontend:
+    image: node:latest
+    command: "sh -c 'npm i && npm run dev'"
+    working_dir: /app/
+    volumes:
+      - ./:/app/
+    networks:
+      - frontend_network
+
+networks:
+  frontend_network:
+    driver: bridge
